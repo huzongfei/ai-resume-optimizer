@@ -46,7 +46,7 @@ OPENROUTER_API_KEY=sk-or-v1-your-actual-key-here
 
 ```bash
 npm run dev
-```
+```google\gemini-2.0-flash-001
 
 打开 [http://localhost:3000](http://localhost:3000) 即可使用。
 

@@ -1,26 +1,29 @@
 import OpenAI from "openai";
 
 /**
- * Get a configured OpenRouter (OpenAI-compatible) client.
+ * Get a configured Zhipu GLM (OpenAI-compatible) client.
  * Lazily initializes to avoid build-time errors when API key is missing.
  */
 let client: OpenAI | null = null;
 
 export function getClient(): OpenAI {
+  const apiKey = process.env.ZHIPU_API_KEY;
+  if (!apiKey) {
+    throw new Error(
+      "Missing ZHIPU_API_KEY environment variable. " +
+      "Please set it in Vercel Dashboard → Settings → Environment Variables."
+    );
+  }
   if (!client) {
     client = new OpenAI({
-      baseURL: "https://openrouter.ai/api/v1",
-      apiKey: process.env.OPENROUTER_API_KEY || "",
-      defaultHeaders: {
-        "HTTP-Referer": "http://localhost:3000",
-        "X-Title": "AI Resume Optimizer",
-      },
+      baseURL: "https://open.bigmodel.cn/api/paas/v4/",
+      apiKey,
     });
   }
   return client;
 }
 
-export const DEFAULT_MODEL = "google/gemini-2.0-flash-001";
+export const DEFAULT_MODEL = "glm-4-flash";
 
 export interface AnalyzeOptions {
   model?: string;
